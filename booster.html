@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Beteiligungsbooster · KMU-Toolbox</title>
+<meta name="description" content="Am Handy zählen, am Beamer den gemeinsamen Fortschritt sehen. Ein Beteiligungsbooster für den Ideenparkplatz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://use.typekit.net/tjh6ilw.css">
+<link rel="stylesheet" href="lib/booster.css">
+<link rel="stylesheet" href="lib/cd.css">
+</head>
+<body>
+<main id="start">
+  <h1 class="bars"><span class="bar">Beteiligungsbooster</span><span class="bar pink">Jede Stimme zählt!</span></h1>
+  <div class="wrap">
+    <div class="intro">
+      <p>Ihr sammelt Themen für die nächste Sitzung? Hängt eure Zettel an den <a href="index.html#parkplatz">Ideenparkplatz</a>. Die Moderation zählt am Handy mit. Auf dem Beamer seht ihr, wie weit ihr gemeinsam kommt.</p>
+      <img src="img/booster.webp" alt="">
+    </div>
+    <div class="choices">
+      <section class="choice">
+        <h2>Am Beamer</h2>
+        <p>Öffne die Anzeige am Präsentationsrechner. Der QR-Code verbindet dein Handy mit dem Beamer.</p>
+        <button class="btn" id="launch">Beamer starten →</button>
+        <button class="link" id="solo">Ohne Handy zählen</button>
+      </section>
+      <form class="choice" id="join">
+        <h2>Am Handy</h2>
+        <p>Nur für die Moderation. Scanne den QR-Code oder gib hier den Code vom Beamer ein.</p>
+        <div class="joinrow">
+          <input class="field" id="inputCode" aria-label="Code vom Beamer" placeholder="Code" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10" required>
+          <button class="btn">Verbinden</button>
+        </div>
+        <small id="joinError" role="alert"></small>
+      </form>
+    </div>
+    <details class="instructions">
+      <summary>So geht’s in der Sitzung</summary>
+      <ol>
+        <li>Kopple das Handy vor der Sitzung. Nur die Moderation braucht ein Gerät.</li>
+        <li>Trage ein, wie viele Personen vor Ort mitmachen können. Wähle nur Belohnungen aus, die ihr tatsächlich anbieten könnt.</li>
+        <li>Frag in die Runde „Welches Thema soll auf unsere nächste Agenda?“ und zeig den Ideenparkplatz.</li>
+        <li>Tippe pro Person mit Beitrag einmal auf <b>+</b>, auch wenn sie mehrere Zettel abgibt. Mit <b>−</b> korrigierst du den Stand. Mitmachen ist freiwillig.</li>
+        <li>Schaut gemeinsam auf die gesammelten Ideen. Klärt, wer sie in die nächste Agenda übernimmt und wann ihr die freigeschalteten Belohnungen einlöst.</li>
+      </ol>
+      <p>Die Verbindung zwischen zwei Geräten braucht Internet und läuft über einen öffentlichen MQTT-Dienst. Erfasst werden nur die Anzahlen und die gewählten Belohnungsstufen. Der Stand bleibt für die laufende Sitzung im Beamer-Tab.</p>
+    </details>
+    <footer class="foot"><a class="backlink" href="index.html">← Zur KMU-Toolbox</a></footer>
+  </div>
+</main>
+
+<main id="session" hidden>
+  <header class="top">
+    <h1 class="bars"><span class="bar">Beteiligungsbooster</span></h1>
+    <span id="status" role="status"></span>
+  </header>
+
+  <section id="pair" class="pair" hidden>
+    <div id="qr"></div>
+    <div>
+      <h2 id="pairTitle">Handy verbinden</h2>
+      <p id="pairText">Scanne als Moderation den QR-Code oder öffne den Beteiligungsbooster am Handy und gib den Code ein.</p>
+      <div id="code" class="code"></div>
+      <p class="muted" id="pairHint"></p>
+      <div class="row">
+        <button class="btn ghost" id="changeServer">Anderen Server versuchen</button>
+        <button class="btn" id="here">Hier zählen</button>
+      </div>
+    </div>
+  </section>
+  <section class="wait" id="wait" hidden>
+    <img src="img/booster.webp" alt="">
+    <h2 id="waitTitle"></h2>
+    <p id="waitText"></p>
+    <button id="configure" class="btn" hidden>Runde einrichten</button>
+  </section>
+
+  <section id="board" hidden aria-label="Gemeinsame Beteiligung">
+    <div class="score" aria-live="polite">
+      <div id="percent"></div>
+      <div class="people"><b id="numbers"></b><span id="verb"></span></div>
+    </div>
+    <div class="runway">
+      <div class="track" role="progressbar" aria-label="Beteiligung" aria-valuemin="0" aria-valuemax="100" id="progress">
+        <div class="fill"></div>
+        <div class="ticks" aria-hidden="true"></div>
+        <img src="img/booster.webp" alt="">
+      </div>
+      <div class="scale" aria-hidden="true"><span>0 %</span><span>20 %</span><span>40 %</span><span>60 %</span><span>80 %</span><span>100 %</span></div>
+    </div>
+    <div id="prizes" hidden aria-label="Gemeinsame Belohnungen"></div>
+    <article id="fact" aria-live="polite">
+      <div class="flag" id="threshold"></div>
+      <div>
+        <h2 id="headline"></h2>
+        <p id="story"></p>
+        <a id="source" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </article>
+    <p id="achievement" role="status" hidden></p>
+    <p id="prompt">Welches Thema fehlt dir? Häng es an den <strong>Ideenparkplatz</strong>.</p>
+  </section>
+
+  <section id="controls" hidden aria-label="Moderation">
+    <div class="counter">
+      <span class="flag">Ideenparkplatz</span>
+      <p id="phoneCount" aria-live="polite"></p>
+      <p id="phonePercent"></p>
+      <div class="stepper">
+        <button class="btn ghost" id="minus" aria-label="Eine Person abziehen">−</button>
+        <button class="btn" id="plus" aria-label="Eine Person hinzufügen">+</button>
+      </div>
+      <p class="tip">Pro Person einmal auf <b>+</b> tippen, auch bei mehreren Zetteln.</p>
+      <p id="phonePrize"></p>
+      <button class="link" id="edit">Anwesende &amp; Belohnungen ändern</button>
+      <button class="link" id="reset">Zähler zurücksetzen</button>
+    </div>
+  </section>
+  <footer class="row" id="actions">
+    <button class="link" id="switch" hidden>Handy wechseln</button>
+    <button class="link" id="manual" hidden>Hier zählen</button>
+    <button class="link" id="full" hidden>Vollbild</button>
+    <button class="link" id="end">Beenden</button>
+  </footer>
+</main>
+
+<dialog id="settings" aria-labelledby="settingTitle">
+  <form id="setup">
+    <h2 class="flag" id="settingTitle">Eure Runde</h2>
+    <label for="total">Wie viele Personen sind vor Ort?</label>
+    <input class="field" id="total" type="number" inputmode="numeric" min="1" max="9999" step="1" placeholder="Anzahl der Anwesenden" required>
+    <small id="minimum"></small>
+    <fieldset>
+      <legend>Belohnungen <span>· optional</span></legend>
+      <p>Wähle nur aus, was ihr dem Team zugesagt habt. Fakten erscheinen automatisch.</p>
+      <div id="options"></div>
+    </fieldset>
+    <div class="row">
+      <button type="button" class="btn ghost" id="cancel">Abbrechen</button>
+      <button class="btn" id="save">Runde starten</button>
+    </div>
+  </form>
+</dialog>
+<script src="lib/qrcode.js"></script>
+<script src="lib/mqtt.min.js"></script>
+<script src="lib/booster-facts.js"></script>
+<script src="lib/booster-sync.js"></script>
+<script src="lib/booster.js"></script>
+</body>
+</html>

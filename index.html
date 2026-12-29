@@ -115,6 +115,9 @@ dialog.pop::backdrop{background:#2b211c99}
 .pop-in{padding:28px clamp(18px,4vw,40px) 28px;overflow:auto;max-height:calc(100dvh - 24px)}
 .pop .x{position:sticky;top:0;float:right;margin:-10px -14px 0 0;width:44px;height:44px;border-radius:999px;border:0;background:var(--orange);color:#fff;font-size:1.4rem;cursor:pointer;z-index:2}
 .pop .ct{display:inline-block;margin:6px 0 4px -6px;padding:.3em 1em .38em;background:var(--c);color:var(--tc,#fff);font-family:var(--head);font-weight:900;font-size:clamp(1.5rem,3.4vw,2.2rem);transform:rotate(-4deg);transform-origin:0 100%}
+@media(max-width:440px){
+  .pop:has(a[href^="booster.html"]) .ct{font-size:5.7vw;padding-inline:.6em;margin-top:12px}
+}
 .pop .ca{margin:14px 0 14px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .pop p{line-height:1.55}
 .sb{width:100%;border-collapse:collapse;margin:18px 0 22px;background:var(--white);border-radius:6px;overflow:hidden;font-size:.94rem}
@@ -142,6 +145,7 @@ main{position:relative}
 .tool .label.tl{width:auto}
 .tool .label.tl .in{background:var(--c);padding:.32em .75em .4em;transform-origin:50% 50%;rotate:var(--r,-4deg);box-shadow:0 .3cqw .6cqw #2b211c26}
 .tool .label.tl b{position:static;display:block;font-size:1.6cqw;transform:none;padding:0;color:var(--tc,#fff)}
+.tool.t-booster .label.tl b{font-size:2.109cqw}
 .tool .label.tl.soon .in{background:repeating-linear-gradient(-45deg,var(--rosa),var(--rosa) .6cqw,#ec8bb9 .6cqw,#ec8bb9 1.2cqw)}
 .tool.c-orange{--c:var(--orange)} .tool.c-rosa{--c:var(--rosa)}
 /* Gefilterte Werkzeuge treten zurück */
@@ -216,6 +220,10 @@ footer .r{text-align:right}
         <span class="pic" style="left:65.969cqw;top:25.508cqw;width:22.961cqw;--fx:-27.449cqw;--fy:16.129cqw;"><img src="img/clock.webp" alt="" draggable="false"></span>
         <span class="label" style="left:63.500cqw;top:34.367cqw;width:24.984cqw;--fx:-26.172cqw;--fy:13.375cqw;"><span class="in"><img src="img/labelAmpel.webp" alt="" draggable="false"><b style="color:var(--ink)">Stimmungsampel</b></span></span>
       </a>
+      <a class="tool t-booster c-rosa" data-id="beteiligungsbooster" href="booster.html" style="--i:3" aria-label="Beteiligungsbooster – Die Moderation zählt am Handy, der Beamer zeigt den gemeinsamen Fortschritt." tabindex="-1">
+        <span class="pic" style="left:33cqw;top:33.5cqw;width:16cqw;--fx:9cqw;--fy:5cqw;"><img src="img/booster.webp" alt="" draggable="false"></span>
+        <span class="label tl" style="left:39cqw;top:41.5cqw;--r:-4deg;--fx:-2cqw;--fy:3cqw;"><span class="in"><b>Beteiligungsbooster</b></span></span>
+      </a>
     </nav>
     <button class="close" id="close" type="button">Kasten schließen</button>
   </div></section>
@@ -240,7 +248,7 @@ footer .r{text-align:right}
 </footer>
 <script src="lib/tools.js"></script>
 <script>
-// Alle Werkzeuge im Kasten: die drei mit Bild stehen im HTML, die übrigen werden als Etiketten ergänzt.
+// Alle Werkzeuge im Kasten: die vier mit Bild stehen im HTML, die übrigen werden als Etiketten ergänzt.
 (function(){
   const T=window.TOOLBOX,nav=document.getElementById("tools");
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -253,7 +261,7 @@ footer .r{text-align:right}
   extra.forEach((t,i)=>{
     const [x,y,r]=slots[i],left=x<50,cx=left?x-9:x+9;
     const a=document.createElement("a");
-    a.className="tool c-"+t.color;a.dataset.id=t.id;a.href=t.href||"#"+t.id;a.tabIndex=-1;a.style.setProperty("--i",3+i);
+    a.className="tool c-"+t.color;a.dataset.id=t.id;a.href=t.href||"#"+t.id;a.tabIndex=-1;a.style.setProperty("--i",4+i);
     a.setAttribute("aria-label",t.name+": "+t.kurz);
     a.innerHTML=`<span class="label tl" style="${left?"right:"+(100-x)+"cqw":"left:"+x+"cqw"};top:${y}cqw;--r:${r}deg;--fx:${(50-cx).toFixed(1)}cqw;--fy:${(44-y).toFixed(1)}cqw"><span class="in"><b>${esc(t.name)}</b></span></span>`;
     nav.appendChild(a);
