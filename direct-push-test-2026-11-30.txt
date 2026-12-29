@@ -1,1 +1,0 @@
-Testdatei für einen direkten Push vom Fork nach main im Original-Repository.
