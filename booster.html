@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Beteiligungsbooster · KMU-Toolbox</title>
-<meta name="description" content="Am Handy zählen, am Beamer den gemeinsamen Fortschritt sehen. Ein Beteiligungsbooster für den Ideenparkplatz.">
+<meta name="description" content="Am Handy zählen, am Beamer den gemeinsamen Fortschritt sehen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700&display=swap">
@@ -17,7 +17,7 @@
   <h1 class="bars"><span class="bar">Beteiligungsbooster</span><span class="bar pink">Jede Stimme zählt!</span></h1>
   <div class="wrap">
     <div class="intro">
-      <p>Ihr sammelt Themen für die nächste Sitzung? Hängt eure Zettel an den <a href="index.html#parkplatz">Ideenparkplatz</a>. Die Moderation zählt am Handy mit. Auf dem Beamer seht ihr, wie weit ihr gemeinsam kommt.</p>
+      <p>Bei einer Abstimmung, einer Feedbackrunde oder beim Ideensammeln zählt die Moderation am Handy mit. Auf dem Beamer seht ihr, wie viele von euch schon mitgemacht haben.</p>
       <img src="img/booster.webp" alt="">
     </div>
     <div class="choices">
@@ -42,9 +42,9 @@
       <ol>
         <li>Kopple das Handy vor der Sitzung. Nur die Moderation braucht ein Gerät.</li>
         <li>Trage ein, wie viele Personen vor Ort mitmachen können. Wähle nur Belohnungen aus, die ihr tatsächlich anbieten könnt.</li>
-        <li>Frag in die Runde „Welches Thema soll auf unsere nächste Agenda?“ und zeig den Ideenparkplatz.</li>
-        <li>Tippe pro Person mit Beitrag einmal auf <b>+</b>, auch wenn sie mehrere Zettel abgibt. Mit <b>−</b> korrigierst du den Stand. Mitmachen ist freiwillig.</li>
-        <li>Schaut gemeinsam auf die gesammelten Ideen. Klärt, wer sie in die nächste Agenda übernimmt und wann ihr die freigeschalteten Belohnungen einlöst.</li>
+        <li>Erkläre kurz, wie die Gruppe mitmachen kann und was als Beteiligung zählt.</li>
+        <li>Tippe für jede Person, die mitmacht, einmal auf <b>+</b>. Auch bei mehreren Beiträgen zählt jede Person nur einmal. Mit <b>−</b> korrigierst du den Stand. Mitmachen ist freiwillig.</li>
+        <li>Schaut gemeinsam auf das Ergebnis und besprecht, wie es weitergeht.</li>
       </ol>
       <p>Die Verbindung zwischen zwei Geräten braucht Internet und läuft über einen öffentlichen MQTT-Dienst. Erfasst werden nur die Anzahlen und die gewählten Belohnungsstufen. Der Stand bleibt für die laufende Sitzung im Beamer-Tab.</p>
     </details>
@@ -101,19 +101,18 @@
       </div>
     </article>
     <p id="achievement" role="status" hidden></p>
-    <p id="prompt">Welches Thema fehlt dir? Häng es an den <strong>Ideenparkplatz</strong>.</p>
   </section>
 
   <section id="controls" hidden aria-label="Moderation">
     <div class="counter">
-      <span class="flag">Ideenparkplatz</span>
+      <span class="flag">Beteiligung</span>
       <p id="phoneCount" aria-live="polite"></p>
       <p id="phonePercent"></p>
       <div class="stepper">
         <button class="btn ghost" id="minus" aria-label="Eine Person abziehen">−</button>
         <button class="btn" id="plus" aria-label="Eine Person hinzufügen">+</button>
       </div>
-      <p class="tip">Pro Person einmal auf <b>+</b> tippen, auch bei mehreren Zetteln.</p>
+      <p class="tip">Pro Person nur einmal auf <b>+</b> tippen, auch bei mehreren Beiträgen.</p>
       <p id="phonePrize"></p>
       <button class="link" id="edit">Anwesende &amp; Belohnungen ändern</button>
       <button class="link" id="reset">Zähler zurücksetzen</button>

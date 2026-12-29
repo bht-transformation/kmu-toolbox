@@ -33,7 +33,6 @@ h1,h2{line-height:1.15}
 #start .wrap{width:min(980px,100%);margin:0 auto;padding:0 16px}
 .intro{display:flex;align-items:center;gap:2%;margin:1.7rem 0 2.5rem;position:relative}
 .intro p{width:72%;font-size:clamp(1rem,1.8vw,1.18rem);text-wrap:pretty}
-.intro a{font-weight:700}
 .intro img{position:absolute;width:24%;right:1%;bottom:-1rem;pointer-events:none;transform:rotate(-7deg)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .choice{background:white;display:flex;flex-direction:column}
@@ -95,8 +94,6 @@ h1,h2{line-height:1.15}
 #story strong{color:var(--orange-dk)}
 #source{display:inline-block;font-size:clamp(.78rem,1.7vmin,1.05rem);margin-top:.8em;color:var(--ink-2)}
 #achievement{align-self:center;text-align:center;padding:.12em .65em .24em;background:var(--gruen);font:900 clamp(1.15rem,3vmin,2.4rem)/1.2 var(--head);animation:reveal .4s ease-out}
-#achievement:not([hidden]) + #prompt{display:none}
-#prompt{text-align:center;font-size:clamp(1rem,2.4vmin,1.6rem)}
 @keyframes reveal{from{transform:translateY(.6em);opacity:.2}}
 #fact.fresh,#prizes span.fresh{animation:reveal .38s ease-out}
 
@@ -165,7 +162,6 @@ fieldset p{font-size:.92rem;margin-bottom:12px}
 }
 @media(min-width:721px){
   #board:has(#prizes:not([hidden])){gap:clamp(10px,1.8vh,22px)}
-  .solo #board:has(#prizes:not([hidden])) #prompt{display:none}
   .solo #board:has(#prizes:not([hidden])) #fact{padding-block:1.55vh}
   .solo #board:has(#prizes:not([hidden])) #percent{font-size:min(10vw,13.4vh)}
   .solo #board:has(#prizes:not([hidden])) #headline{font-size:min(2.6vw,3.75vh)}
@@ -189,7 +185,6 @@ fieldset p{font-size:.92rem;margin-bottom:12px}
   #story{font-size:clamp(1rem,3vh,1.25rem)}
   #session{padding-top:24px}
   .top h1{font-size:1.28rem}
-  #prompt{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
