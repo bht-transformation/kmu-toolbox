@@ -3,8 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KMU-Toolbox · Netzwerk Großbeerenstraße</title>
-<meta name="description" content="Toolbox für KMU-Meetings: analoge und digitale Werkzeuge, filterbar nach Phase, Gruppengröße, Dauer, Ziel und Setting.">
+<title>KMU-Toolbox – Methoden und Werkzeuge für Teammeetings</title>
+<meta name="description" content="Plane Meetings, sammle Themen und beziehe dein Team ein. Finde digitale Werkzeuge und Methoden zum Ausdrucken für kleine und mittlere Unternehmen.">
+<link rel="canonical" href="https://bht-transformation.github.io/kmu-toolbox/">
+<meta property="og:title" content="KMU-Toolbox für Teammeetings">
+<meta property="og:description" content="Meetings planen, Ideen sammeln und mehr Menschen einbeziehen.">
+<meta property="og:url" content="https://bht-transformation.github.io/kmu-toolbox/">
+<meta property="og:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/index.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein grauer Werkzeugkasten vor einem grünen Kreis mit bunten Sternen.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KMU-Toolbox">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KMU-Toolbox für Teammeetings">
+<meta name="twitter:description" content="Meetings planen, Ideen sammeln und mehr Menschen einbeziehen.">
+<meta name="twitter:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/index.jpg">
+<meta name="twitter:image:alt" content="Ein grauer Werkzeugkasten vor einem grünen Kreis mit bunten Sternen.">
+<meta name="author" content="BHT Berlin × Netzwerk Großbeerenstraße">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="icon" type="image/png" sizes="192x192" href="img/preview/icon.png">
+<link rel="apple-touch-icon" href="img/preview/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://bht-transformation.github.io/kmu-toolbox/",
+  "name": "KMU-Toolbox für Teammeetings",
+  "description": "Plane Meetings, sammle Themen und beziehe dein Team ein. Finde digitale Werkzeuge und Methoden zum Ausdrucken für kleine und mittlere Unternehmen.",
+  "inLanguage": "de-DE",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "KMU-Toolbox",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/img/preview/index.jpg",
+    "width": 1200,
+    "height": 630,
+    "caption": "Ein grauer Werkzeugkasten vor einem grünen Kreis mit bunten Sternen."
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700;800&display=swap">
@@ -36,6 +80,7 @@ main{flex:1;display:flex;flex-direction:column;min-height:0}
 .head{position:absolute;left:0;top:0;width:calc(var(--hw,.8) * 100%);height:auto;pointer-events:none;z-index:3;translate:0 -4%}
 /* Kasten, Werkzeuge, Hinweis: gemeinsam kleiner und weiter oben */
 .box,.tools{transform-origin:50% 0;scale:.84;translate:0 -2.6cqw}
+.sr-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .head text{font-family:var(--head);font-weight:900}
 
 /* Werkzeugkasten */
@@ -125,8 +170,6 @@ dialog.pop::backdrop{background:#2b211c99}
 .sb th{width:34%;background:#fbe3ee;font-weight:400}
 .sb tr.k th{font-weight:800}
 .sb td.na{color:#9a8b80;font-style:italic}
-.pop-actions{display:flex;flex-wrap:wrap;gap:10px}
-.pop-actions .btn{text-decoration:none}
 .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
 .btn.primary:hover{background:#B8441A;border-color:#B8441A}
 @media (max-width:560px){.sb th{width:42%}}
@@ -174,6 +217,7 @@ footer .r{text-align:right}
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
 }
 </style>
+<link rel="stylesheet" href="lib/tool-actions.css">
 </head>
 <body>
 <main>
@@ -192,6 +236,22 @@ footer .r{text-align:right}
       <span><span id="fCount" aria-live="polite"></span> <button class="f-reset" type="button" id="fReset" hidden>Filter zurücksetzen</button></span>
     </div>
   </div>
+  <noscript>
+    <style>.poster,.topbar,.store{display:none}</style>
+    <section style="padding:24px"><h1>KMU-Meeting-Tools</h1>
+      <p>Für die digitalen Werkzeuge benötigst du JavaScript. Die Vorlagen kannst du direkt öffnen.</p>
+      <ul>
+        <li><a href="meeting.html">Meeting planen</a></li>
+        <li><a href="agenda.html">Agenda gemeinsam vorbereiten</a></li>
+        <li><a href="agenda-vorort.html">Agenda direkt vor Ort festlegen</a></li>
+        <li><a href="ampel.html">Stimmungsampel mit Timer</a></li>
+        <li><a href="begriffe.html">Begriffssammlung als Wortwolke</a></li>
+        <li><a href="booster.html">Beteiligungsbooster</a></li>
+        <li><a href="pdf.html">Meetingmethoden zum Ausdrucken</a></li>
+        <li><a href="projekt.html">Das Projekt hinter der KMU-Toolbox</a></li>
+      </ul>
+    </section>
+  </noscript>
   <section class="poster" id="poster">
     <svg class="head" id="head" viewBox="0 0 1280 330" role="img" aria-label="KMU-Meeting-Tools, Netzwerk Großbeerenstraße">
       <rect x="-152.67" y="63.8" width="1082.2" height="117.9" fill="#DE5A27" transform="translate(-7.62 27.39) rotate(-4)"/>
@@ -201,7 +261,7 @@ footer .r{text-align:right}
       <text x="0" y="0" fill="#DE5A27" font-size="200" transform="translate(979.75 210.32) rotate(14.57)" style="font-family:'Open Sans',sans-serif;font-weight:800">!</text>
     </svg>
 <div class="stage" id="stage">
-    <h1 hidden>KMU-Meeting-Tools</h1>
+    <h1 class="sr-heading">KMU-Meeting-Tools für die Zusammenarbeit im Team</h1>
     <button class="box" id="box" type="button" aria-expanded="false" aria-controls="tools" aria-label="Werkzeugkasten öffnen">
       <img class="closed" src="img/closed.webp" alt="" draggable="false">
       <img class="open" src="img/open.webp" alt="" draggable="false">
@@ -247,6 +307,7 @@ footer .r{text-align:right}
   <span class="r">Es werden keine Namen abgefragt.<br>Bitte keine vertraulichen Inhalte eingeben.</span>
 </footer>
 <script src="lib/tools.js"></script>
+<script src="lib/tool-actions.js"></script>
 <script>
 // Alle Werkzeuge im Kasten: die vier mit Bild stehen im HTML, die übrigen werden als Etiketten ergänzt.
 (function(){
@@ -344,16 +405,13 @@ footer .r{text-align:right}
     const t=byId(id);if(!t)return;
     const sb=t.steckbrief;
     const rows=sb?T.fields.map(([k,l],i)=>`<tr class="${i<6?"k":""}"><th scope="row">${esc(l)}</th>${sb[k]?`<td>${esc(sb[k])}</td>`:`<td class="na">folgt</td>`}</tr>`).join(""):"";
-    const local=new URLSearchParams(location.search).get("local")==="1"?"?local=1":"";
-    const act=t.soon?`<p><b>Dieses Werkzeug ist noch in Arbeit.</b></p><div class="pop-actions"><a class="btn" href="${t.href}">Zur Vorschau</a></div>`
-      :t.art==="digital"?`<div class="pop-actions"><a class="btn primary" href="${t.href}${local}">Tool starten</a></div>`
-      :`<div class="pop-actions"><a class="btn primary" href="pdf.html?f=${encodeURIComponent(t.vorlage||`pdf/${t.id}.pdf`)}&t=${encodeURIComponent(t.name)}" target="_blank" rel="noopener">PDF öffnen</a></div>`;
     $("popIn").innerHTML=`<button class="x" type="button" aria-label="Schließen">×</button>
       <div class="c-${t.color}"><h2 class="ct" id="popTitle">${esc(t.name)}</h2></div>
       <div class="ca">${t.soon?"Digital · in Arbeit":t.art==="digital"?"Digitales Werkzeug":"Analoges Werkzeug"}</div>
       ${(t.text||[t.kurz]).map(p=>`<p>${esc(p)}</p>`).join("")}
-      ${rows?`<table class="sb"><caption hidden>Steckbrief</caption>${rows}</table>`:""}${act}`;
+      ${rows?`<table class="sb"><caption hidden>Steckbrief</caption>${rows}</table>`:""}${t.soon?"<p><b>Dieses Werkzeug ist noch in Arbeit.</b></p>":""}`;
     $("popIn").querySelector(".x").onclick=()=>pop.close();
+    $("popIn").append(T.toolActions(t));
     pop.showModal();$("popIn").scrollTop=0;
     history.replaceState(null,"","#"+t.id);
   }

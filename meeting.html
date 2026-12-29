@@ -3,7 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Meeting planen · KMU-Toolbox</title>
+<title>Meeting planen – Agenda, Zeiten und Methoden · KMU-Toolbox</title>
+<meta name="description" content="Erstelle eine Agenda mit Zeitplan, wähle passende Methoden und teile die Materialien. Beim Meeting begleitet euch die Beameransicht mit Timer.">
+<link rel="canonical" href="https://bht-transformation.github.io/kmu-toolbox/meeting.html">
+<meta property="og:title" content="Meeting planen">
+<meta property="og:description" content="Agenda, Zeitplan und passende Methoden für euer nächstes Meeting.">
+<meta property="og:url" content="https://bht-transformation.github.io/kmu-toolbox/meeting.html">
+<meta property="og:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/meeting.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Wecker mit einem großen weißen Haken im orangefarbenen Kreis.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KMU-Toolbox">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meeting planen">
+<meta name="twitter:description" content="Agenda, Zeitplan und passende Methoden für euer nächstes Meeting.">
+<meta name="twitter:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/meeting.jpg">
+<meta name="twitter:image:alt" content="Ein Wecker mit einem großen weißen Haken im orangefarbenen Kreis.">
+<meta name="author" content="BHT Berlin × Netzwerk Großbeerenstraße">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="icon" type="image/png" sizes="192x192" href="img/preview/icon.png">
+<link rel="apple-touch-icon" href="img/preview/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://bht-transformation.github.io/kmu-toolbox/meeting.html",
+  "name": "Meeting planen",
+  "description": "Erstelle eine Agenda mit Zeitplan, wähle passende Methoden und teile die Materialien. Beim Meeting begleitet euch die Beameransicht mit Timer.",
+  "inLanguage": "de-DE",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "KMU-Toolbox",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/img/preview/meeting.jpg",
+    "width": 1200,
+    "height": 630,
+    "caption": "Ein Wecker mit einem großen weißen Haken im orangefarbenen Kreis."
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Meeting planen",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/meeting.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Webbrowser",
+    "inLanguage": "de-DE",
+    "image": "https://bht-transformation.github.io/kmu-toolbox/img/preview/meeting.jpg"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700;800&display=swap">
@@ -29,6 +83,7 @@ h1,h2,h3{font-family:var(--head);font-weight:900;line-height:1.15;margin:0}
 .field:focus{border-color:var(--orange);outline:none}
 .label{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .muted{color:var(--ink-2)}
+h1.bars{font:inherit;margin:0}
 .bars{display:flex;flex-direction:column;align-items:flex-start;gap:3px;transform:rotate(-4deg);transform-origin:0 100%}
 .bar{font-family:var(--head);font-weight:900;color:#fff;background:var(--orange);font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.1;padding:.12em .5em .18em max(16px,5vw);margin-left:calc(-1 * max(16px,5vw))}
 .bar.rosa{background:var(--rosa);font-size:clamp(1rem,2vw,1.35rem);padding:.25em .8em .3em max(16px,5vw)}
@@ -226,13 +281,14 @@ table.ag th{background:#fbe3ee;font-size:.85rem}
 .ph-dhead .x{background:var(--creme);color:var(--ink)}
 .ph-wait{text-align:center;color:var(--ink-2);padding:30px 10px}
 </style>
+<link rel="stylesheet" href="lib/tool-actions.css">
 </head>
 <body>
 
 <!-- ================= Planung ================= -->
 <section id="plan" hidden>
   <header>
-    <div class="bars"><span class="bar">Meeting planen</span><span class="bar rosa">Alles für deinen Termin</span></div>
+    <h1 class="bars"><span class="bar">Meeting planen</span><span class="bar rosa">Alles für deinen Termin</span></h1>
     <a class="home" href="./">⌂ Zur Toolbox</a>
   </header>
   <div class="wrap">
@@ -365,6 +421,7 @@ table.ag th{background:#fbe3ee;font-size:.85rem}
 <script src="lib/mqtt.min.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="lib/tools.js"></script>
+<script src="lib/tool-actions.js"></script>
 <script>
 (function(){
 const T=window.TOOLBOX,$=id=>document.getElementById(id);
@@ -524,6 +581,7 @@ function planView(){
     const sb=t.steckbrief||{};
     $("popIn").innerHTML=`<button class="x" type="button" aria-label="Schließen">×</button><h2>${esc(t.name)}</h2>${(t.text||[t.kurz]).map(p=>`<p>${esc(p)}</p>`).join("")}
       ${sb.dauer||sb.ressourcen?`<p class="muted">${sb.dauer?"Dauer: "+esc(sb.dauer)+". ":""}${sb.ressourcen?"Material: "+esc(sb.ressourcen):""}</p>`:""}`;
+    $("popIn").append(T.toolActions(t,true));
     $("popIn").querySelector(".x").onclick=()=>$("pop").close();$("pop").showModal();
   }
   $("pop").addEventListener("click",e=>{if(e.target===$("pop"))$("pop").close();});
@@ -605,7 +663,7 @@ function matView(P){
   if(P.agMode==="vorab")h+=`<p class="muted" style="margin-top:10px">Agenda im Voraus sammeln: <a href="agenda.html${LOCAL?"?local=1":""}" target="_blank" rel="noopener">Agendafindung öffnen</a></p>`;
   const sb=(t,k)=>t.steckbrief&&t.steckbrief[k];
   const card=t=>`<div class="mtool"><div><h3>${esc(t.name)}</h3><dl>${sb(t,"vorbereitung")?`<dt>Vorbereitung</dt><dd>${esc(sb(t,"vorbereitung"))}</dd>`:""}${sb(t,"ressourcen")?`<dt>Material</dt><dd>${esc(sb(t,"ressourcen"))}</dd>`:""}${sb(t,"dauer")?`<dt>Dauer</dt><dd>${esc(sb(t,"dauer"))}</dd>`:""}</dl></div>
-    <div class="noprint">${t.art==="analog"?`<a class="btn small primary" href="pdf.html?f=${encodeURIComponent(t.vorlage||"pdf/"+t.id+".pdf")}&t=${encodeURIComponent(t.name)}" target="_blank" rel="noopener">PDF öffnen ↗</a>`:`<a class="btn small" href="${t.href}${LOCAL?"?local=1":""}" target="_blank" rel="noopener">Ausprobieren ↗</a>`}</div></div>`;
+    <div class="noprint">${t.art==="analog"?`<a class="btn small primary" href="pdf/${t.id}.html" target="_blank" rel="noopener">PDF öffnen ↗</a>`:`<a class="btn small" href="${t.href}${LOCAL?"?local=1":""}" target="_blank" rel="noopener">Ausprobieren ↗</a>`}</div></div>`;
   if(ana.length)h+=`<h2 class="sec">Analoge Werkzeuge: zum Ausdrucken und Mitbringen</h2>${ana.map(card).join("")}`;
   if(dig.length)h+=`<h2 class="sec">Digitale Werkzeuge</h2><p class="muted">Am Tag brauchst du einen Laptop am Beamer mit WLAN. Die Teilnehmenden machen per QR-Code mit dem Handy mit.</p>${dig.map(card).join("")}`;
   $("mBody").innerHTML=h;
@@ -726,7 +784,7 @@ function dayView(P0){
   }
   function toolCard(t){
     const c=document.createElement("div");c.className="tcard c-"+t.color;
-    const pdf=t.art==="analog"?`pdf.html?f=${encodeURIComponent(t.vorlage||"pdf/"+t.id+".pdf")}&t=${encodeURIComponent(t.name)}`:"";
+    const pdf=t.art==="analog"?`pdf/${t.id}.html`:"";
     c.innerHTML=`<span class="ct">${esc(t.name)}</span>${(t.text||[t.kurz]).slice(0,2).map(p=>`<p>${esc(p)}</p>`).join("")}
       <div class="row">${t.art==="digital"?`<button class="btn primary" type="button" data-open>Hier starten</button><a class="btn" href="${t.href}${LOCAL?"?local=1":""}" target="_blank" rel="noopener">Neuer Tab ↗</a>`:`<a class="btn" href="${pdf}" target="_blank" rel="noopener">PDF öffnen ↗</a>`}</div>`;
     const o=c.querySelector("[data-open]");if(o)o.onclick=()=>{frameTool=t.id;renderTop();};

@@ -10,3 +10,11 @@ Finale Fassung der KMU-Toolbox (Projektmodul III, BHT Berlin × Netzwerk Großbe
 - `lib/tools.js`: alle Werkzeug-Daten (Texte, Steckbriefe, Filterwerte). Hier neue Werkzeuge ergänzen.
 - `pdf/`: PDFs der analogen Werkzeuge (Steckbriefe, bei Win-Win Pawlins Vorlage). `pdf.html?f=pdf/…&t=Titel` zeigt ein PDF mit Knopf Herunterladen. Steckbriefe neu erzeugen mit `node scripts/make-pdfs.js` (braucht Playwright).
 - `img/`, `lib/`: Bilder und Bibliotheken.
+
+## Linkvorschauen und Suche
+
+„Teilen“ im Steckbrief der Toolbox oder im Meetingplaner kopiert die öffentliche Adresse des Werkzeugs in die Zwischenablage. Für analoge Methoden gibt es je eine eigene PDF-Ansicht unter `pdf/<id>.html`. Frühere Links mit `pdf.html?f=…` funktionieren weiterhin und nutzen die allgemeine PDF-Vorschau. Ein Link mit `index.html#…` zeigt beim Teilen die Startseite.
+
+Titel, Kurztext, Open Graph, X-Karte, Canonical und JSON-LD stehen direkt im HTML-Kopf. Die Angaben beziehen sich auf `https://bht-transformation.github.io/kmu-toolbox/`. Für neue Methoden den HTML-Kopf anpassen, ggf. den PDF-Viewer ergänzen und die öffentliche URL in `sitemap.xml` aufnehmen. Der unfertige Perspektivwürfel und die Druckvorlage sind von der Indexierung ausgenommen.
+
+Die fertigen JPEGs liegen in `img/preview/`. Bei Änderungen an den Motiven erzeugt `node scripts/make-previews.js` sie mit Playwright und Chromium neu. Die Schrift lädt aus dem vorhandenen Adobe-Fonts-Kit. Für GitHub Pages genügt es, die fertigen Dateien mitzuveröffentlichen.

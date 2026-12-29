@@ -3,39 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PDF · KMU-Toolbox</title>
+<title>Meetingmethoden und Vorlagen zum Ausdrucken · KMU-Toolbox</title>
+<meta name="description" content="Öffne die Steckbriefe und Arbeitsblätter der KMU-Toolbox als PDF. Wähle eine Methode und lade das Material für dein nächstes Teammeeting herunter.">
+<link rel="canonical" href="https://bht-transformation.github.io/kmu-toolbox/pdf.html">
+<meta property="og:title" content="Meetingmethoden zum Ausdrucken">
+<meta property="og:description" content="Steckbriefe und Arbeitsblätter für eure Meetings als PDF.">
+<meta property="og:url" content="https://bht-transformation.github.io/kmu-toolbox/pdf.html">
+<meta property="og:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/pdf.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein Stapel Papier mit einem großen Downloadpfeil.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KMU-Toolbox">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meetingmethoden zum Ausdrucken">
+<meta name="twitter:description" content="Steckbriefe und Arbeitsblätter für eure Meetings als PDF.">
+<meta name="twitter:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/pdf.jpg">
+<meta name="twitter:image:alt" content="Ein Stapel Papier mit einem großen Downloadpfeil.">
+<meta name="author" content="BHT Berlin × Netzwerk Großbeerenstraße">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="icon" type="image/png" sizes="192x192" href="img/preview/icon.png">
+<link rel="apple-touch-icon" href="img/preview/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "url": "https://bht-transformation.github.io/kmu-toolbox/pdf.html",
+  "name": "Meetingmethoden zum Ausdrucken",
+  "description": "Öffne die Steckbriefe und Arbeitsblätter der KMU-Toolbox als PDF. Wähle eine Methode und lade das Material für dein nächstes Teammeeting herunter.",
+  "inLanguage": "de-DE",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "KMU-Toolbox",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/img/preview/pdf.jpg",
+    "width": 1200,
+    "height": 630,
+    "caption": "Ein Stapel Papier mit einem großen Downloadpfeil."
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://use.typekit.net/tjh6ilw.css">
+<link rel="stylesheet" href="lib/pdf.css">
 <style>
-:root{--creme:#F2ECE1;--orange:#DE5A27;--rosa:#E66FA8;--ink:#2B211C;--head:"brevia","Brevia","Nunito",system-ui,sans-serif;--body:"Open Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--creme);color:var(--ink);font-family:var(--body)}
-body{display:flex;flex-direction:column}
-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:12px max(12px,3vw);background:var(--creme);border-bottom:3px solid var(--orange)}
-h1{margin:0;font-family:var(--head);font-weight:900;font-size:clamp(1.2rem,2.6vw,1.8rem);background:var(--orange);color:#fff;padding:.15em .6em .22em;transform:rotate(-2deg)}
-.acts{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.4em;font:inherit;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:4px;padding:.55em 1.1em;cursor:pointer;min-height:44px}
-.btn:hover{background:#fff}
-.btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
-.btn.primary:hover{background:#B8441A;border-color:#B8441A}
-.view{flex:1;width:100%;border:0;background:#fff}
-.err{padding:40px max(16px,5vw)}
+.material{overflow:auto;padding:16px max(16px,3vw)}
+.material li{margin:.75em 0}
+.material a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-  <h1 id="title">PDF</h1>
+  <h1 id="title">Meetingmethoden zum Ausdrucken</h1>
   <div class="acts">
-    <a class="btn primary" id="dl" download>Herunterladen</a>
+    <a class="btn primary" id="dl" style="display:none" download>Herunterladen</a>
     <a class="btn" href="./">⌂ Zur Toolbox</a>
   </div>
 </header>
-<iframe class="view" id="view" title="PDF"></iframe>
+<main id="materials" class="material">
+  <p>Wähle einen Steckbrief oder ein Arbeitsblatt für dein Meeting.</p>
+  <ul>
+    <li><a href="pdf/kartenkarussell.html">Kartenkarussell</a></li>
+    <li><a href="pdf/parkplatz.html">Parkplatz: Noch offen?</a></li>
+    <li><a href="pdf/winwin.html">Win-Win-Methode</a></li>
+    <li><a href="pdf/perspektiven-memory.html">Perspektiven-Memory</a></li>
+    <li><a href="pdf/brainwriting.html">Brainwriting</a></li>
+    <li><a href="pdf/murmelrunde.html">Murmelrunde</a></li>
+    <li><a href="pdf/perspektivwuerfel.html">Perspektivwürfel</a></li>
+  </ul>
+</main>
+<iframe class="view" style="display:none" id="view" title="PDF"></iframe>
 <script>
 (function(){
   const q=new URLSearchParams(location.search),f=q.get("f")||"",t=(q.get("t")||"PDF").slice(0,80);
+  if(!f)return;
+  document.getElementById("materials").hidden=true;
+  document.getElementById("view").style.display="block";
+  document.getElementById("dl").style.display="inline-flex";
   // nur PDFs aus dem Ordner pdf/ dieser Seite
   if(!/^pdf\/[\w.-]+\.pdf$/.test(f)){document.querySelector(".view").outerHTML='<p class="err">Dieses PDF wurde nicht gefunden. <a href="./">Zurück zur Toolbox</a></p>';document.querySelector(".acts").hidden=true;return;}
   document.getElementById("title").textContent=t;document.title=t+" · KMU-Toolbox";

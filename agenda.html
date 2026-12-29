@@ -3,8 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Agendafindung · KMU-Toolbox</title>
-<meta name="description" content="Agendapunkte in der Woche vor der Sitzung als Fragen sammeln und beim Treffen gemeinsam priorisieren.">
+<title>Agendafindung – Fragen vor dem Meeting sammeln · KMU-Toolbox</title>
+<meta name="description" content="Sammelt vor dem Meeting Fragen und Kommentare über einen Link. Beim Treffen stimmt ihr am Handy ab, welche Themen zuerst auf die Agenda kommen.">
+<link rel="canonical" href="https://bht-transformation.github.io/kmu-toolbox/agenda.html">
+<meta property="og:title" content="Agenda gemeinsam vorbereiten">
+<meta property="og:description" content="Vorab Fragen sammeln und beim Treffen gemeinsam Prioritäten setzen.">
+<meta property="og:url" content="https://bht-transformation.github.io/kmu-toolbox/agenda.html">
+<meta property="og:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/agenda.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zwei angepinnte Notizzettel mit Fragezeichen und Haken.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KMU-Toolbox">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agenda gemeinsam vorbereiten">
+<meta name="twitter:description" content="Vorab Fragen sammeln und beim Treffen gemeinsam Prioritäten setzen.">
+<meta name="twitter:image" content="https://bht-transformation.github.io/kmu-toolbox/img/preview/agenda.jpg">
+<meta name="twitter:image:alt" content="Zwei angepinnte Notizzettel mit Fragezeichen und Haken.">
+<meta name="author" content="BHT Berlin × Netzwerk Großbeerenstraße">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F2ECE1">
+<link rel="icon" type="image/png" sizes="192x192" href="img/preview/icon.png">
+<link rel="apple-touch-icon" href="img/preview/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://bht-transformation.github.io/kmu-toolbox/agenda.html",
+  "name": "Agenda gemeinsam vorbereiten",
+  "description": "Sammelt vor dem Meeting Fragen und Kommentare über einen Link. Beim Treffen stimmt ihr am Handy ab, welche Themen zuerst auf die Agenda kommen.",
+  "inLanguage": "de-DE",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "KMU-Toolbox",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/"
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/img/preview/agenda.jpg",
+    "width": 1200,
+    "height": 630,
+    "caption": "Zwei angepinnte Notizzettel mit Fragezeichen und Haken."
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Agenda gemeinsam vorbereiten",
+    "url": "https://bht-transformation.github.io/kmu-toolbox/agenda.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Webbrowser",
+    "inLanguage": "de-DE",
+    "image": "https://bht-transformation.github.io/kmu-toolbox/img/preview/agenda.jpg"
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Open+Sans:wght@400;600;700&display=swap">
@@ -29,6 +82,7 @@ a{color:inherit}
 .label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 
 /* Titelbalken wie auf der Startseite */
+h1.bars{line-height:inherit;text-wrap:inherit}
 .bars{display:inline-flex;flex-direction:column;align-items:flex-start;transform:rotate(-4deg);transform-origin:left center}
 .bar{display:block;background:var(--orange);color:var(--white);font-family:var(--head);font-weight:900;line-height:1.15;margin-left:-60px;padding:.12em .55em .14em calc(60px + var(--indent,16px));white-space:nowrap;max-width:calc(100vw + 40px);overflow:hidden;text-overflow:ellipsis}
 .bar.rosa{background:var(--rosa);font-size:.45em;padding:.22em .7em .22em calc(60px + var(--indent,16px))}
@@ -163,7 +217,7 @@ html.embed body{background:transparent}
 </head>
 <body>
 <section id="start" hidden>
-  <div><div class="bars hero"><span class="bar">Agendafindung</span><span class="bar rosa">Vorwoche und Treffen</span></div></div>
+  <div><h1 class="bars hero"><span class="bar">Agendafindung</span><span class="bar rosa">Vorwoche und Treffen</span></h1></div>
   <div class="wrap">
     <div class="modes" role="group" aria-label="Art der Agendafindung">
       <a class="mode on" aria-current="page" href="agenda.html"><b>Vorher rumschicken</b><span>In der Vorwoche Fragen sammeln, im Meeting priorisieren</span></a>

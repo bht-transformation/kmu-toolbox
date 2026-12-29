@@ -1,0 +1,10 @@
+.pop-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.pop-actions .btn{min-height:46px;text-decoration:none}
+.pop-actions .share{gap:.5em;min-width:8em;padding-inline:.8em}
+.pop-actions .share.copied{background:var(--gruen,#CEE1A7)}
+.share .tick,.share.copied .nodes{display:none}
+.share.copied .tick{display:inline}
+@media(max-width:390px){
+  .pop-actions .btn{padding-inline:.7em;font-size:15px}
+  .pop-actions .share{min-width:7.3em;gap:.35em}
+}
